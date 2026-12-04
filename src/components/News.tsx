@@ -12,6 +12,7 @@ interface NewsItemData {
   description: string;
   link: string;
   external?: boolean;
+  details?: { label: string; value: string; href?: string }[];
 }
 
 const NEWS_ITEMS: NewsItemData[] = [
@@ -24,7 +25,18 @@ const NEWS_ITEMS: NewsItemData[] = [
     date: '2026.12.01',
     description: '人文社会科学部・文理人文学部同窓会・人文社会科学部後援会の共催企画です。応募期間は2026年12月1日（火）〜2027年1月15日（金）。最優秀賞10万円、優秀賞5万円、佳作2万円。論題は自由です。',
     link: '/documents/thesis-contest-9.pdf',
-    external: true
+    external: true,
+    details: [
+      { label: '論文課題', value: '論題は自由です。各自の関心に基づき自由に設定してください。' },
+      { label: '応募対象者', value: '人文社会科学部（人文学部を含む）学生、大学院人文社会科学研究科院生（研究生・科目等履修生は除く）' },
+      { label: '論文要件', value: '自由論述・未発表であること。MS-Word A4判横書き 40字×35行。文字数は1・2年生が3,000〜5,000字、3年生以上が6,000〜10,000字（Word文字カウント、図表は含まない）。表紙にタイトル・学生番号・氏名を明記し、次ページに論文要旨（500文字程度）を付けること。資料の出典は明記し、WEB利用の場合はURL・運営主体・閲覧日も明記（ウィキペディアは不可）。' },
+      { label: '表彰・賞金', value: '最優秀賞（10万円）1名、優秀賞（5万円）3名、佳作（2万円）若干名。審査の結果、最優秀賞の該当がない場合は表彰内容が異なる場合があります。' },
+      { label: '応募期間', value: '2026年12月1日（火）〜2027年1月15日（金）' },
+      { label: '応募方法', value: '応募期間内に応募フォームから提出してください。', href: 'https://forms.cloud.microsoft/r/PrSTrwpgn5' },
+      { label: '審査・表彰', value: '文理・人文学部同窓会長、人文社会科学部長、委嘱した外部委員で審査・選考。2月下旬に審査結果を学部HP・同窓会HPで公表し、表彰式は3月上旬を予定。受賞者には本人宛にVCメールで通知します。' },
+      { label: 'その他', value: '過去の懸賞論文（第2回〜第8回）は、人文社会科学部学部共同資料室で閲覧できます。' },
+      { label: 'お問い合わせ', value: 'ronbun@ml.ibaraki.ac.jp（お急ぎの場合は文理・人文学部同窓会事務局 鈴木：090-3100-5814）' }
+    ]
   },
   {
     id: 1,
@@ -87,8 +99,8 @@ export default function News({ onSelectNews }: NewsProps) {
         <div className="mx-auto grid max-w-3xl gap-9 md:grid-cols-1 md:gap-6 md:pb-0">
           
           {NEWS_ITEMS.map((item) => (
+            <div key={item.id} className="flex flex-col gap-4">
             <motion.a
-              key={item.id}
               data-gsap-card
               href={item.link}
               {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
@@ -152,6 +164,25 @@ export default function News({ onSelectNews }: NewsProps) {
               </div>
 
             </motion.a>
+
+            {item.details && (
+              <dl className="rounded-2xl border border-stone-200/60 bg-white p-5 text-left md:p-7">
+                {item.details.map((d) => (
+                  <div key={d.label} className="border-b border-stone-100 py-3 last:border-b-0 md:grid md:grid-cols-[8rem_1fr] md:gap-4">
+                    <dt className="mb-1 font-sans text-[12px] font-bold tracking-wider text-[#00204A] md:mb-0">{d.label}</dt>
+                    <dd className="font-sans text-[13px] leading-relaxed tracking-wide text-stone-700">
+                      {d.value}
+                      {d.href && (
+                        <a href={d.href} target="_blank" rel="noopener noreferrer" className="mt-1 block break-all text-[#0074CC] underline">
+                          {d.href}
+                        </a>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            </div>
           ))}
 
         </div>
