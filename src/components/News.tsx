@@ -2,7 +2,30 @@ import React from 'react';
 import { motion } from 'motion/react';
 
 // Classy News Data structure mirroring the exact screenshot items
-const NEWS_ITEMS = [
+interface NewsItemData {
+  id: number;
+  image: string;
+  category: string;
+  categoryColor: string;
+  title: string;
+  date: string;
+  description: string;
+  link: string;
+  external?: boolean;
+}
+
+const NEWS_ITEMS: NewsItemData[] = [
+  {
+    id: 2,
+    image: '/reconnection-library.png',
+    category: '学生支援',
+    categoryColor: 'bg-[#00204A]',
+    title: '第９回学生懸賞論文募集のお知らせ',
+    date: '2026.12.01',
+    description: '人文社会科学部・文理人文学部同窓会・人文社会科学部後援会の共催企画です。応募期間は2026年12月1日（火）〜2027年1月15日（金）。最優秀賞10万円、優秀賞5万円、佳作2万円。論題は自由です。',
+    link: '/documents/thesis-contest-9.pdf',
+    external: true
+  },
   {
     id: 1,
     image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=800&auto=format&fit=crop', // Meeting & conference hotel hall
@@ -51,7 +74,7 @@ export default function News({ onSelectNews }: NewsProps) {
                 最新のお知らせ
               </span>
               <p className="text-stone-500 text-[12.5px] sm:text-[13px] tracking-wider leading-relaxed">
-                第１８回総会・講演会・懇親会の開催案内をお知らせします。
+                第９回学生懸賞論文募集と、第１８回総会・講演会・懇親会の開催案内をお知らせします。
               </p>
             </div>
           </div>
@@ -68,8 +91,9 @@ export default function News({ onSelectNews }: NewsProps) {
               key={item.id}
               data-gsap-card
               href={item.link}
+              {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               onClick={(e) => {
-                if (onSelectNews) {
+                if (!item.external && onSelectNews) {
                   e.preventDefault();
                   onSelectNews(item.title);
                 }
