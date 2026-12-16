@@ -43,7 +43,7 @@ const articles: MagazineArticle[] = [
     title: '茨城大学 半世紀の想い出',
     author: '木戸 之都子（人文・文10回卒）',
     deck: '入学から50年。人文学部、人文図書室、同窓会名簿づくりの記憶をたどる巻頭エッセイ。',
-    photos: [{ image: kidoYukikoImage, label: '木戸 之都子 様', variant: 'portrait' }],
+    photos: [{ image: kidoYukikoImage, label: '木戸 之都子 氏', variant: 'portrait' }],
     accent: '#B57A24',
     readTime: '約5分',
     pullQuote: '半世紀の記憶は、学びの場と人のつながりが重なってできた同窓会の歩みでもあります。',
